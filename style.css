@@ -52,3 +52,32 @@ nav .audio{padding:9px 10px;margin-left:auto;line-height:0}
 .window.shine:before{background:#ffcd83;box-shadow:0 0 14px #ffae5366}
 .window.beat{background:#ffffff24}.window.beat.shine:before{background:#fffadd;box-shadow:0 0 18px #ffdb86}
 #speed{accent-color:#af302b;width:65%;padding:6px 0}.bass input{width:auto;accent-color:#af302b}.tools button{font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:13px 6px}
+.tail{display:none}.eyes{transform-origin:175px 140px;animation:blink 4.3s infinite}.head{transform-origin:175px 207px;animation:look 6s ease-in-out infinite}
+@keyframes blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.06)}}
+@keyframes look{0%,28%,100%{transform:rotate(-6deg)}42%,64%{transform:translateY(-3px) rotate(5deg)}80%{transform:rotate(-2deg)}}
+#den{isolation:isolate;position:relative;overflow:hidden;border-radius:26px;aspect-ratio:1/1.04;background:linear-gradient(#ecddc6 73%,#dcb48f 73%);transition:background .4s}
+#den:after{content:'';position:absolute;inset:77% 6% 3%;background:#a53d33;border:6px double #efc9a1;border-radius:50%;z-index:-1}
+#talk{position:absolute;z-index:2;top:5%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:9px 16px;border-radius:24px 24px 24px 4px;background:var(--sheet);font:italic 19px Georgia}
+#pup{position:absolute;width:90%;left:5%;bottom:4%;padding:0;touch-action:none;user-select:none;-webkit-user-select:none}
+#pup svg{display:block;width:100%;overflow:visible}
+#pup .ace,#pup svg>circle,#pup svg>g[fill="#b72b24"]{display:none}
+#pup .tail{display:block;transform-origin:222px 239px;animation:wag .45s ease-in-out infinite alternate}
+@keyframes wag{from{transform:rotate(-15deg)}to{transform:rotate(27deg)}}
+.petpad{display:flex;gap:6px;margin:9px 0}.petpad button{font-size:clamp(11px,3vw,14px);padding:14px 0;flex:1}
+.petpad svg{display:block;stroke:var(--red);stroke-width:1.55;fill:none;width:26px;margin:0 auto 8px}
+.toy,.love,.biscuit,.zzz{display:none;position:absolute;pointer-events:none}
+#den.nap{background:linear-gradient(#28374e 73%,#534456 73%)}.nap #pup .tail{animation:none}
+.nap .head,.rub .head{animation:none;transform:translateY(16px) rotate(10deg)}
+.nap .eyes,.rub .eyes{animation:none;transform:scaleY(.12)}
+.nap .zzz,.rub .love{display:block;right:13%;top:23%;font:32px Georgia;color:white;animation:floatUp 1.5s infinite}
+.rub .love{color:var(--red)}.rub #pup .tail,.fetch #pup .tail{animation-duration:.16s}
+@keyframes floatUp{to{transform:translate(6px,-40px);opacity:0}}
+.eat .biscuit{display:block;background:radial-gradient(#693925 13%,transparent 15%) 0 0/12px 12px,#e6a558;border:3px solid #99502f;border-radius:50%;width:12%;aspect-ratio:1;left:44%;top:62%;animation:snack 1s both}
+@keyframes snack{from{transform:translate(-145px,60px)}65%{transform:scale(1)}to{transform:scale(0)}}
+.eat .head{animation:nibble .4s 3}
+@keyframes nibble{50%{transform:translateY(14px)}}
+.fetch .toy{display:block;left:44%;top:63%;width:12%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 20%,#ffa590,#b72b24 65%);border:3px solid #fef1d4;animation:toss 2.3s both}
+.fetch #pup{animation:hop 2.3s both}
+@keyframes toss{0%{transform:translate(-70%,400%)}24%{transform:translate(280%,-360%)}40%{transform:translate(250%,60%)}53%{transform:translate(165%,-100%)}75%,91%{transform:translate(0,0)}100%{transform:translate(0,120%)}}
+@keyframes hop{35%{transform:translate(5%,3%) scale(.91)}53%{transform:translate(22%,-16%) scale(.82)}65%{transform:translate(10%,3%) scale(.96)}}
+@media(prefers-reduced-motion:reduce){.nap .eyes,.rub .eyes{transform:scaleY(.12)}}

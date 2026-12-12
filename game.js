@@ -21,8 +21,8 @@ return '<div class="hero" role="button" aria-label="Погладить Нико"
 function entry(mark,title,sub,js,active=false){return btn('<span class="num">'+mark+'</span><span><strong>'+title+'</strong><aside>'+sub+'</aside></span><b>›</b>',js,'entry'+(active?' active':''))}
 function home(){
 let n=Math.floor(db.done/6),d=db.daily[today()]||0;
-if(!db.begun)return page('<div class="cover"><small>Карманный детектив • 12 дел</small><h1>Секрет Нико</h1>'+dog()+'<h3>'+nameOf()+', ты вовремя!</h3><p>На последнем представлении исчезло письмо для тебя. Нико уже взял след. Поможешь ему?</p>'+go('Начать расследование','begin()')+mini('Как добавить на iPhone','settings()')+'</div>');
-page('<small>'+nameOf()+' • '+(n<12?'Дело '+num(n+1)+' / 12':'Все дела раскрыты')+'</small><h1>'+(n<12?episodes[n][0]:'Секрет раскрыт')+'</h1>'+dog()+(n<12?'<div class="row"><small>Улики</small><small>'+db.done%6+' из 6</small></div>'+bar(db.done%6,6)+go(db.done%6?'Продолжить дело':'Открыть дело','intro('+n+')'):go('Твоё письмо','letter()'))+entry('♫','Окна города','Сочини мелодию на ночных улицах','music.open()')+entry('☼','Задачи дня',d===3?'На сегодня всё!':d+' из 3 · новый набор каждый день','daily()')+entry('♢','Свободная игра','13 головоломок · 3 сложности','arcade()')+entry('♡','Вечер вдвоём','Вытянуть карту на двоих','dateCards()')+(temp?'<p>Сохранение недоступно в этом режиме браузера.</p>':''))}
+if(!db.begun)return page('<div class="cover"><small>Карманный детектив • 12 дел</small><h1>Секрет Нико</h1>'+dog()+'<h3>'+nameOf()+', ты вовремя!</h3><p>На последнем представлении исчезло письмо для тебя. Нико уже взял след. Поможешь ему?</p>'+go('Начать расследование','begin()')+btn('♡  Живой Нико','kennel()')+mini('Как добавить на iPhone','settings()')+'</div>');
+page('<small>'+nameOf()+' • '+(n<12?'Дело '+num(n+1)+' / 12':'Все дела раскрыты')+'</small><h1>'+(n<12?episodes[n][0]:'Секрет раскрыт')+'</h1>'+dog()+(n<12?'<div class="row"><small>Улики</small><small>'+db.done%6+' из 6</small></div>'+bar(db.done%6,6)+go(db.done%6?'Продолжить дело':'Открыть дело','intro('+n+')'):go('Твоё письмо','letter()'))+entry('♡','Живой Нико','Погладить, угостить и поиграть','kennel()')+entry('♫','Окна города','Сочини мелодию на ночных улицах','music.open()')+entry('☼','Задачи дня',d===3?'На сегодня всё!':d+' из 3 · новый набор каждый день','daily()')+entry('♢','Свободная игра','13 головоломок · 3 сложности','arcade()')+entry('♡','Вечер вдвоём','Вытянуть карту на двоих','dateCards()')+(temp?'<p>Сохранение недоступно в этом режиме браузера.</p>':''))}
 function begin(){db.begun=true;save();intro(0)}
 function cases(){page('<small>Сюжет · '+db.done+' / 72</small><h1>Архив дел</h1>'+bar(db.done,72)+episodes.map((e,i)=>entry(num(i+1),e[0],db.done>=i*6+6?'Раскрыто · играть снова':db.done>=i*6?(db.done%6)+' из 6 улик':'Сначала раскрой дело '+i,db.done>=i*6?'intro('+i+')':'intro('+Math.floor(db.done/6)+')',i===Math.floor(db.done/6))).join(''),1)}
 function intro(i){db.begun=true;save();let p=Math.min(6,db.done-i*6);page('<small>Дело '+num(i+1)+'</small><h1>'+episodes[i][0]+'</h1>'+dog(i)+'<p>'+episodes[i][1]+'</p>'+go(p===6?'Пройти заново':p?'Продолжить с улики '+(p+1):'Искать улики','play(0,'+(i*6+p%6)+')')+(p?arr(p).map(j=>entry('✓',modes[story(i*6+j)][1],'Улика '+(j+1),'play(0,'+(i*6+j)+')')).join(''):'')+(p===6?btn('Читать развязку','outro('+i+')'):''),1)}
@@ -32,7 +32,7 @@ function album(){
 let n=Math.floor(db.done/6);
 page('<small>'+n+' из 12 находок</small><h1>Альбом Нико</h1>'+dog()+'<h3>Примерочная</h3><aside>Каждое дело открывает новый цвет бабочки.</aside><div>'+palette.map((c,i)=>btn(i===db.bow?'✓':i>=Math.max(1,n)?'·':'','wear('+i+')','', 'style="margin:3px;background:'+c+';width:42px;height:42px;color:white" aria-label="Цвет '+(i+1)+'" '+(i>=Math.max(1,n)?'disabled':''))).join('')+'</div>'+(n===12?go('Твоё письмо','letter()'):'')+entry('♡','Вечер вдвоём','Колода сюрпризов · без счёта и таймера','dateCards()')+'<h2>Достижения</h2>'+[['Первый след',total()>0],['Универсал',db.free.every(x=>x>0)],['Три рассвета',Object.values(db.daily).filter(x=>x===3).length>=3],['Сотня улик',total()>=100]].map(([t,v])=>'<p>'+(v?'♦ ':'◇ ')+t+'</p>').join('')+'<h2>Находки</h2>'+gifts.map((g,i)=>i<n?entry(icons[i],g,episodes[i][0]+' · развязка','outro('+i+')'):box('◇ Дело '+num(i+1))).join(''),3)}
 function wear(i){db.bow=i;save();album()}
-function arcade(){page('<small>Сколько угодно партий</small><h1>Игротека</h1>'+entry('♫','Окна города','Сочини мелодию на ночных улицах','music.open()')+'<select aria-label="Сложность" onchange="db.level=+this.value;save()">'+['Легко','Средне','Сложно'].map((v,i)=>'<option value="'+i+'" '+(db.level===i?'selected':'')+'>'+v+'</option>').join('')+'</select>'+btn('Удиви меня','play(1,Math.floor(Math.random()*13))')+'<div class="cards">'+db.free.map((v,i)=>btn('<span class="num">'+modes[i][0]+'</span>'+modes[i][1]+'<aside>Решено · '+v+'</aside>','play(1,'+i+')','box')).join('')+'</div>',2)}
+function arcade(){page('<small>Сколько угодно партий</small><h1>Игротека</h1>'+entry('♡','Живой Нико','Погладить, угостить и поиграть','kennel()')+entry('♫','Окна города','Сочини мелодию на ночных улицах','music.open()')+'<select aria-label="Сложность" onchange="db.level=+this.value;save()">'+['Легко','Средне','Сложно'].map((v,i)=>'<option value="'+i+'" '+(db.level===i?'selected':'')+'>'+v+'</option>').join('')+'</select>'+btn('Удиви меня','play(1,Math.floor(Math.random()*13))')+'<div class="cards">'+db.free.map((v,i)=>btn('<span class="num">'+modes[i][0]+'</span>'+modes[i][1]+'<aside>Решено · '+v+'</aside>','play(1,'+i+')','box')).join('')+'</div>',2)}
 function daily(){day=today();let d=db.daily[day]||0;page('<small>'+day.split('-').reverse().join('.')+'</small><h1>Три задачи дня</h1>'+dog()+(d===3?'<h3>Тройка собрана!</h3><p>Завтра Нико подготовит новые задачи.</p>'+go('В игротеку','arcade()'):go('Решить задачу '+(d+1),'play(2,'+d+')'))+arr(3).map(j=>box((j<d?'✓ ':'◇ ')+modes[dailyMode(j)][1])).join(''))}
 function settings(){page('<small>Бюро Нико</small><h2>Твоя игра</h2>'+box('Открой ссылку в Safari на iPhone. Нажми «Поделиться» → «На экран Домой». Включи «Открывать как веб-приложение» и нажми «Добавить». Первый раз открой с иконки с интернетом.')+box('<label>Как тебя называть?<input maxlength="20" id="nick" placeholder="Имя кириллицей" value="'+(nameOf()==='Напарница'?'':nameOf())+'"></label>'+btn('Сохранить имя','rename()')+'<div id="msg"></div>')+box('Прогресс хранится на этом устройстве. В Safari и в приложении он может отличаться. Перенести его можно файлом.'+btn('Сохранить прогресс в файл','backup()')+'<label>Восстановить из файла<input type="file" accept=".json" onchange="restore(this)"></label>')+'<aside>Мини-уроки про ИИ написаны заранее. Аккаунт не нужен.</aside>'+btn('Назад','home()'),-1)}
 function rename(){let t=$('#nick').value.trim();if(!/^[а-яёА-ЯЁ]{2,20}$/.test(t))return $('#msg').textContent='Введи имя русскими буквами.';db.name=t;save();home()}
@@ -106,7 +106,7 @@ d=>{let e=episodes[chapter],order=shuffle([5,6,7]),bad=new Set();
 return{view:()=>'<div class="ticket">'+e[3]+'\n'+e[4]+'</div><p>'+e[4+1]+'</p>'+order.map(i=>btn(e[i+1],'tap('+i+')','option',bad.has(i)?'disabled':'')).join(''),tap(i){if(i===5)win(e[9]);else{bad.add(i);msg('Проверь условие ещё раз.')}},hint:()=>msg(e[9])}}
 ];
 function coord(i,n){return 'ряд '+(1+Math.floor(i/n))+', столбец '+(i%n+1)}
-home();
+if(location.hash==='#niko')kennel();else home();
 if((location.protocol==='https:'||location.hostname==='127.0.0.1')&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 function pet(node){
 if(node.querySelector('.pop'))return;
@@ -140,3 +140,32 @@ const deck=[
 function dateCards(){if(!Array.isArray(db.deck)||!db.deck.length){seed=Date.now();db.deck=shuffle(arr(deck.length));save()}
 let i=db.deck[0];if(!Number.isInteger(i)||!deck[i]){db.deck=[];return dateCards()}
 page('<small>Только для двоих · '+(25-db.deck.length)+' / 24</small><h1>Вечер вдвоём</h1><div class="box letter"><div class="seal">♡</div>'+deck[i]+'<div style="text-align:right" class="seal">♡</div></div>'+go(db.deck.length===1?'Перемешать колоду':'Следующая карта','db.deck.shift();dateCards()')+mini('В альбом','album()'),3)}
+
+function kennel(){
+  const controls=['Погладить','Угостить','Мячик','Спать'];
+  const drawings=['M12 21C9 18 2 14 2 8A5 5 0 0 1 12 7A5 5 0 0 1 22 8C22 14 15 18 12 21Z','M7 6A3 3 0 1 0 3 10L14 21A3 3 0 1 0 18 17A3 3 0 1 0 21 13L10 3A3 3 0 1 0 7 6Z','M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M3 8Q13 7 16 3M5 19Q8 11 21 13','M21 15A10 10 0 0 1 9 2A10 10 0 1 0 21 15Z'];
+  const pup=art.replace('#bb3027',palette[db.bow]).replace('#db4935',palette[db.bow]);
+  page('<small>Домашний клуб</small><h1>Живой Нико</h1><div id="den"><div id="talk" aria-live="polite">Почешешь за ушком?</div><button id="pup" aria-label="Погладить Нико" onclick="cuddle(0)">'+pup+'</button><span class="toy"></span><span class="biscuit"></span><span class="love">♥</span><i class="zzz">z Z</i></div><div class="petpad">'+controls.map((t,i)=>btn('<svg viewBox="0 0 24 24"><path d="'+drawings[i]+'"/></svg><span>'+t+'</span>','cuddle('+i+')','box')).join('')+'</div><aside>Проведи пальцем по голове Нико или коснись его носа.</aside>',0,'home()',true);
+  let x,y;
+  const pupBtn=$('#pup');
+  pupBtn.onpointerdown=e=>{x=e.clientX;y=e.clientY};
+  pupBtn.onpointermove=e=>{
+    if(e.buttons&&Math.hypot(e.clientX-x,e.clientY-y)>20){
+      if(!$('#den').className)cuddle(0);
+      x=e.clientX;y=e.clientY;
+    }
+  };
+}
+function cuddle(i){
+  const room=$('#den'),sleep=room.className==='nap';
+  if(room.className&&!sleep)return;
+  if(sleep)i=4;
+  const words=[['Ещё за ушком!','Как хорошо с тобой ♥','Вот тут, да!'],['Хрум!','Вкусно! Есть ещё?'],['Ловлю!','Мячик! Мячик!'],['Тихонько… я сплю.'],['Ура, ты здесь!']];
+  const say=t=>$('#talk').textContent=t;
+  say(words[i][Math.floor(Math.random()*words[i].length)]);
+  room.className=['rub','eat','fetch','nap','wake'][i];
+  $('.petpad button:last-child span').textContent=i===3?'Разбудить':'Спать';
+  music.chime([[659,880,784],[523,659],[523,659,784,1046],[392,330,262],[523,784]][i]);
+  if(i===3)return;
+  setTimeout(()=>{if(room.isConnected){room.className='';say(['Давай ещё!','Спасибо за угощение!','Принёс! Ещё раз?','','Доброе утро!'][i])}},[1450,1500,2290,0,850][i]);
+}
