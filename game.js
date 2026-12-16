@@ -139,7 +139,7 @@ const deck=[
 ];
 function dateCards(){if(!Array.isArray(db.deck)||!db.deck.length){seed=Date.now();db.deck=shuffle(arr(deck.length));save()}
 let i=db.deck[0];if(!Number.isInteger(i)||!deck[i]){db.deck=[];return dateCards()}
-page('<small>Только для двоих · '+(25-db.deck.length)+' / 24</small><h1>Вечер вдвоём</h1><div class="box letter"><div class="seal">♡</div>'+deck[i]+'<div style="text-align:right" class="seal">♡</div></div>'+go(db.deck.length===1?'Перемешать колоду':'Следующая карта','db.deck.shift();dateCards()')+mini('В альбом','album()'),3)}
+page('<small>Только для двоих · '+(25-db.deck.length)+' / 24</small><h1>Вечер вдвоём</h1><div class="box letter"><div class="seal">♡</div>'+deck[i]+'<div style="text-align:right" class="seal">♡</div></div>'+go(db.deck.length===1?'Перемешать колоду':'Следующая карта','db.deck.shift();save();dateCards()')+mini('В альбом','album()'),3)}
 
 function kennel(){
   const controls=['Погладить','Угостить','Мячик','Спать'];
